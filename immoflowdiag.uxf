@@ -1,0 +1,58 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><element><id>UMLClass</id><coordinates><x>550</x><y>130</y><w>320</w><h>50</h></coordinates><panel_attributes>AccueilController
+--
++ index(Request request, Reponse $reponse): Reponse
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>550</x><y>60</y><w>370</w><h>40</h></coordinates><panel_attributes>RenderController
+--
+# render(Reponse $reponse, string $view, array $data): Reponse
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>10</x><y>10</y><w>480</w><h>60</h></coordinates><panel_attributes>LocataireController
+--
++ getAllLocataires(Request $request, Response $response): Response
++ getLocataireById(Request $request, Response $response, array $args): Response
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>480</x><y>30</y><w>90</w><h>60</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>70;40;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>10</x><y>90</y><w>460</w><h>90</h></coordinates><panel_attributes>AppartementController
+--
++ getAllApparts(Request $request, Response $response): Response
++ getApartById(Request $request, Response $response, array $args): Response
++ showForm(Request $request, Response $response): Response
++ addAppart(Request $request, Response $response): Response</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>470</x><y>80</y><w>100</w><h>70</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>80;10;10;50</additional_attributes></element><element><id>UMLClass</id><coordinates><x>10</x><y>200</y><w>570</w><h>280</h></coordinates><panel_attributes>Appartement
+--
+- id: int
+- numero: string
+- nbrPiece: int
+- prixLocation: int
+- statut: string
+- creeLe: string
+--
++ __construct(int $id, string $numero, int $nbrPiece, int $prixLocation, string $statut, string $creeLe)
++ getId(): int
++ getNumero(): string
++ getNbrPiece(): int
++getPrixLocation(): int
++ getStatut(): string
++ getCreeLe(): string
+__+ lireTousLesAppartements(): array__
+__+ lireUnAppartement(int $id): ?self__
+__+ ajouterUnAppart(string $numero, int $nbrPiece, int $prixLocation, string $statut): void__</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>590</x><y>200</y><w>650</w><h>290</h></coordinates><panel_attributes>Locataire
+--
+- id: int
+- idAppart: ?int
+- loueLe: ?string
+- nom: string
+- prenom: string
+- email: string
+- numTel: string
+--
++ __construct(int $id, ?int $idAppart, ?string $loueLe, string $nom, string $prenom, string $email, string $numTel)
++ getId(): int
++ getIdAppart(): ?int
++ getLoueLe(): ?string
++ getNom(): string
++ getPrenom(): string
++ getEmail(): string
++ getNumTel(): string
+__+ lireTousLesLocataires(): array__
+__+ lireUnLocataire(int $id): ?self__</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>950</x><y>60</y><w>270</w><h>80</h></coordinates><panel_attributes>Database
+--
+__- pdo: ?PDO
+--
+__+ getConnection(): PDO__
+__+ dbRun($sql, $param = null) : PDOStatement__</panel_attributes><additional_attributes></additional_attributes></element></diagram>
